@@ -10,6 +10,8 @@ import {
   ShieldCheck,
   BarChart3,
   MessageSquare,
+  Network,
+  ExternalLink,
 } from 'lucide-react';
 import { CustomerSummary } from '../../types/api';
 
@@ -20,8 +22,8 @@ interface NavbarProps {
   onResetSession: () => void;
   toggleSidebar: () => void;
   isSidebarOpen: boolean;
-  activeView?: 'chat' | 'evals' | 'metrics';
-  onViewChange?: (view: 'chat' | 'evals' | 'metrics') => void;
+  activeView?: 'chat' | 'evals' | 'metrics' | 'architecture';
+  onViewChange?: (view: 'chat' | 'evals' | 'metrics' | 'architecture') => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -356,6 +358,12 @@ export const Navbar: React.FC<NavbarProps> = ({
                     <span>Métricas & Custo</span>
                   </>
                 )}
+                {activeView === 'architecture' && (
+                  <>
+                    <Network size={14} color="#a78bfa" />
+                    <span>Arquitetura</span>
+                  </>
+                )}
                 <ChevronDown
                   size={13}
                   style={{
@@ -504,11 +512,89 @@ export const Navbar: React.FC<NavbarProps> = ({
                       </div>
                     </div>
                   </button>
+
+                  {/* Arquitetura da Solução option */}
+                  <button
+                    id="tab-view-architecture"
+                    onClick={() => {
+                      onViewChange('architecture');
+                      setIsOpsDropdownOpen(false);
+                    }}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'flex-start',
+                      gap: '0.6rem',
+                      width: '100%',
+                      padding: '0.55rem 0.75rem',
+                      borderRadius: 'var(--radius-sm)',
+                      border: 'none',
+                      backgroundColor: activeView === 'architecture' ? 'rgba(37, 99, 235, 0.25)' : 'transparent',
+                      color: activeView === 'architecture' ? '#ffffff' : 'var(--text-secondary)',
+                      cursor: 'pointer',
+                      textAlign: 'left',
+                      transition: 'background 0.15s',
+                    }}
+                    onMouseEnter={(e) => {
+                      if (activeView !== 'architecture') e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.06)';
+                    }}
+                    onMouseLeave={(e) => {
+                      if (activeView !== 'architecture') e.currentTarget.style.backgroundColor = 'transparent';
+                    }}
+                  >
+                    <Network size={16} color="#a78bfa" style={{ marginTop: '2px', flexShrink: 0 }} />
+                    <div>
+                      <div style={{ fontWeight: 600, fontSize: '0.8rem', color: activeView === 'architecture' ? '#ffffff' : 'var(--text-primary)' }}>
+                        Arquitetura da Solução
+                      </div>
+                      <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', marginTop: '1px' }}>
+                        Desenho interativo das 6 fronteiras
+                      </div>
+                    </div>
+                  </button>
                 </div>
               )}
             </div>
           </nav>
         )}
+
+        {/* Direct Link to Architecture Diagram */}
+        <a
+          id="link-architecture-diagram"
+          href="/architecture.html"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Abrir desenho geral da solução em nova aba"
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '0.38rem',
+            backgroundColor: 'rgba(139, 92, 246, 0.12)',
+            border: '1px solid rgba(167, 139, 250, 0.35)',
+            color: '#c4b5fd',
+            fontSize: '0.78rem',
+            fontWeight: 600,
+            padding: '0.42rem 0.7rem',
+            borderRadius: 'var(--radius-md)',
+            textDecoration: 'none',
+            transition: 'all 0.2s ease',
+            whiteSpace: 'nowrap',
+            flexShrink: 0,
+          }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.color = '#ffffff';
+            e.currentTarget.style.borderColor = 'rgba(167, 139, 250, 0.7)';
+            e.currentTarget.style.backgroundColor = 'rgba(139, 92, 246, 0.25)';
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.color = '#c4b5fd';
+            e.currentTarget.style.borderColor = 'rgba(167, 139, 250, 0.35)';
+            e.currentTarget.style.backgroundColor = 'rgba(139, 92, 246, 0.12)';
+          }}
+        >
+          <Network size={14} />
+          <span className="navbar-new-chat-text">Arquitetura</span>
+          <ExternalLink size={11} style={{ opacity: 0.75 }} />
+        </a>
 
         {/* Manager Badge */}
         <div

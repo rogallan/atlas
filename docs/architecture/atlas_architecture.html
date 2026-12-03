@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATLAS — Desenho Geral da Solução</title>
+  <style>
+    :root,
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --content: #111827;
+      --card: #161f33;
+      --border: #28354d;
+      --card-border: #222e45;
+      --fg: #f1f5f9;
+      --muted: #94a3b8;
+      --code-fg: #93c5fd;
+      --primary: #3b82f6;
+      --primary-fg: #ffffff;
+      --secondary: #1e293b;
+      --secondary-fg: #e2e8f0;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #ef4444;
+      --chart-1: #38bdf8;
+      --chart-2: #818cf8;
+      --chart-3: #a78bfa;
+      --chart-4: #34d399;
+      --chart-5: #fbbf24;
+      --chart-6: #fb7185;
+    }
+
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --content: #f1f5f9;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --card-border: #e2e8f0;
+      --fg: #0f172a;
+      --muted: #475569;
+      --code-fg: #1d4ed8;
+      --primary: #2563eb;
+      --primary-fg: #ffffff;
+      --secondary: #e2e8f0;
+      --secondary-fg: #1e293b;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      --chart-1: #0284c7;
+      --chart-2: #4f46e5;
+      --chart-3: #7c3aed;
+      --chart-4: #059669;
+      --chart-5: #d97706;
+      --chart-6: #e11d48;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .badge-primary {
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--primary);
+      color: var(--primary-fg);
+    }
+
+    .subtitle {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    h1 {
+      margin: 4px 0;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .header-desc {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      max-width: 720px;
+    }
+
+    .controls-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+    }
+
+    .seg-btn, .theme-btn, .flow-btn {
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      border-radius: 7px;
+      padding: 6px 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      transition: all 0.18s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+    }
+
+    .seg-btn:hover:not(.active),
+    .theme-btn:hover {
+      color: var(--fg);
+    }
+
+    .theme-btn {
+      background: var(--card);
+      border-color: var(--border);
+      color: var(--fg);
+      padding: 8px 12px;
+      border-radius: 10px;
+    }
+
+    .flow-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .flow-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+
+    .flow-btn {
+      background: var(--card);
+      border-color: var(--border);
+      color: var(--fg);
+    }
+
+    .flow-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (min-width: 1120px) {
+      .main-grid {
+        grid-template-columns: minmax(0, 8fr) minmax(320px, 4fr);
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .diagram-card {
+      overflow-x: auto;
+    }
+
+    .diagram-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding: 0 4px;
+    }
+
+    .pill {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--secondary);
+      color: var(--secondary-fg);
+    }
+
+    svg#arch-svg {
+      width: 100%;
+      min-width: 820px;
+      height: auto;
+      display: block;
+      user-select: none;
+    }
+
+    @keyframes flowDash {
+      to { stroke-dashoffset: -28; }
+    }
+
+    .edge-base {
+      stroke: var(--border);
+      stroke-width: 1.75;
+      fill: none;
+      transition: stroke 0.25s ease, stroke-width 0.25s ease, opacity 0.25s ease;
+    }
+    .edge-active {
+      stroke: var(--primary);
+      stroke-width: 2.8;
+      stroke-dasharray: 8 6;
+      animation: flowDash 0.9s linear infinite;
+      opacity: 1 !important;
+    }
+    .edge-blocked {
+      stroke: var(--error);
+      stroke-width: 2.8;
+      stroke-dasharray: 6 5;
+      animation: flowDash 1.1s linear infinite;
+      opacity: 1 !important;
+    }
+    .edge-dim { opacity: 0.22; }
+
+    .node-group {
+      cursor: pointer;
+      transition: opacity 0.25s ease;
+    }
+    .node-group:hover .node-box {
+      stroke: var(--primary);
+      stroke-width: 2.2;
+    }
+    .node-dim { opacity: 0.3; }
+    .node-selected .node-box {
+      stroke: var(--primary);
+      stroke-width: 2.8;
+    }
+    .node-alert .node-box {
+      stroke: var(--error);
+      stroke-width: 2.8;
+    }
+
+    .swimlane {
+      fill: var(--content);
+      stroke: var(--card-border);
+      stroke-width: 1;
+      stroke-dasharray: 5 4;
+    }
+
+    .node-box {
+      fill: var(--card);
+      stroke: var(--border);
+      stroke-width: 1.4;
+      transition: stroke 0.2s ease, stroke-width 0.2s ease;
+    }
+
+    .side-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .card-header h2, .card-header h3 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .muted-text {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .steps-list {
+      list-style: none;
+      margin: 12px 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--content);
+      border: 1px solid var(--card-border);
+      font-size: 12px;
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--primary);
+      color: var(--primary-fg);
+    }
+
+    .step-num.error { background: var(--error); }
+
+    .insp-head {
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .insp-boundary {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+    }
+
+    .insp-title {
+      margin: 2px 0 0;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .insp-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      margin: 10px 0 4px;
+    }
+
+    .code-path {
+      display: block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      padding: 6px 8px;
+      border-radius: 6px;
+      background: var(--content);
+      color: var(--code-fg);
+      border: 1px solid var(--card-border);
+      word-break: break-word;
+    }
+
+    .bullet-list {
+      margin: 4px 0 0;
+      padding-left: 18px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .bullet-list li { margin-bottom: 4px; }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .tag {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--secondary);
+      color: var(--secondary-fg);
+      border: 1px solid var(--card-border);
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    .summary-card {
+      cursor: pointer;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      transition: border-color 0.18s ease;
+    }
+
+    .summary-card:hover { border-color: var(--primary); }
+
+    .summary-kicker { font-size: 12px; font-weight: 700; }
+    .summary-title { font-size: 14px; font-weight: 600; margin: 2px 0 4px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <div class="badge-row">
+          <span class="badge-primary">ATLAS · v1.0.0</span>
+          <span class="subtitle">Agentic Tiered Lightweight Advisory System</span>
+        </div>
+        <h1>Desenho Geral da Solução</h1>
+        <p class="header-desc">
+          Arquitetura de referência das 6 fronteiras técnicas (Front, API, Agent, RAG, MCP e Infra), com segurança em dupla camada, governança Human-in-the-Loop (HITL) e trilha de deploy local ou AWS.
+        </p>
+      </div>
+
+      <div class="controls-right">
+        <div class="segmented" role="group" aria-label="Modo de implantação">
+          <button id="btn-env-local" class="seg-btn active" onclick="setEnv('local')">Ambiente Local (Dev)</button>
+          <button id="btn-env-aws" class="seg-btn" onclick="setEnv('aws')">Alternativa AWS (Terraform)</button>
+        </div>
+        <button id="btn-theme" class="theme-btn" onclick="toggleTheme()">Tema: Escuro</button>
+      </div>
+    </header>
+
+    <section class="flow-bar">
+      <span class="flow-label">Simular fluxo:</span>
+      <button data-flow="overview" class="flow-btn active" onclick="setFlow('overview')">Visão Geral</button>
+      <button data-flow="rag" class="flow-btn" onclick="setFlow('rag')">1. RAG Regulatório (BACEN)</button>
+      <button data-flow="mcp" class="flow-btn" onclick="setFlow('mcp')">2. Simulação Financeira (MCP)</button>
+      <button data-flow="hitl" class="flow-btn" onclick="setFlow('hitl')">3. Ação com Aprovação (HITL)</button>
+      <button data-flow="guardrail" class="flow-btn" onclick="setFlow('guardrail')">4. Bloqueio de Guardrail</button>
+    </section>
+
+    <div class="main-grid">
+      <div class="card diagram-card">
+        <div class="diagram-toolbar">
+          <span class="subtitle">Clique em qualquer componente para inspecionar contratos, tecnologias e pastas no repositório</span>
+          <span id="env-badge" class="pill">Modo: Local + Ngrok</span>
+        </div>
+
+        <svg id="arch-svg" viewBox="0 0 1060 720" role="img" aria-label="Diagrama geral da arquitetura ATLAS">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--border)" />
+            </marker>
+            <marker id="arrow-active" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--primary)" />
+            </marker>
+            <marker id="arrow-error" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--error)" />
+            </marker>
+          </defs>
+
+          <!-- SWIMLANES -->
+          <rect x="16" y="16" width="1028" height="114" rx="12" class="swimlane" />
+          <text x="32" y="38" font-size="12" font-weight="700" fill="var(--chart-1)">1. CLIENTE, FRONTEND &amp; INGRESSO</text>
+
+          <rect x="16" y="148" width="1028" height="116" rx="12" class="swimlane" />
+          <text x="32" y="170" font-size="12" font-weight="700" fill="var(--chart-2)">2. API GATEWAY &amp; SEGURANÇA (DUAL-LAYER GUARDRAILS)</text>
+
+          <rect x="16" y="282" width="1028" height="126" rx="12" class="swimlane" />
+          <text x="32" y="304" font-size="12" font-weight="700" fill="var(--chart-3)">3. ORQUESTRAÇÃO AGÊNTICA (LANGGRAPH + ROUTER + VALIDATOR)</text>
+
+          <rect x="16" y="426" width="332" height="164" rx="12" class="swimlane" />
+          <text x="32" y="448" font-size="12" font-weight="700" fill="var(--chart-4)">4A. CONHECIMENTO (RAG)</text>
+
+          <rect x="364" y="426" width="420" height="164" rx="12" class="swimlane" />
+          <text x="380" y="448" font-size="12" font-weight="700" fill="var(--chart-5)">4B. FERRAMENTAS DETERMINÍSTICAS (MCP)</text>
+
+          <rect x="800" y="426" width="244" height="164" rx="12" class="swimlane" />
+          <text x="816" y="448" font-size="12" font-weight="700" fill="var(--chart-6)">4C. MODELOS (LLM)</text>
+
+          <rect x="16" y="608" width="1028" height="96" rx="12" class="swimlane" />
+          <text x="32" y="630" font-size="12" font-weight="700" fill="var(--muted)">5. CAMADA TRANSVERSAL — OBSERVABILIDADE, QUALIDADE &amp; INFRAESTRUTURA</text>
+
+          <!-- EDGES -->
+          <g id="edges-layer">
+            <path id="edge-user-front" d="M 224 84 L 298 84" class="edge-base" marker-end="url(#arrow)" marker-start="url(#arrow)" />
+            <path id="edge-front-ingress" d="M 622 84 L 696 84" class="edge-base" marker-end="url(#arrow)" />
+            <path id="edge-ingress-guard" d="M 856 116 L 856 138 L 204 138 L 204 182" class="edge-base" marker-end="url(#arrow)" />
+            <path id="edge-guard-api" d="M 368 218 L 434 218" class="edge-base" marker-end="url(#arrow)" />
+            <path id="edge-api-outguard" d="M 684 218 L 748 218" class="edge-base" marker-end="url(#arrow)" />
+            <path id="edge-api-router" d="M 559 252 L 559 272 L 194 272 L 194 318" class="edge-base" marker-end="url(#arrow)" />
+            <path id="edge-router-graph" d="M 346 356 L 404 356" class="edge-base" marker-end="url(#arrow)" />
+            <path id="edge-graph-validator" d="M 696 356 L 754 356" class="edge-base" marker-end="url(#arrow)" />
+            <path id="edge-validator-api" d="M 888 318 L 888 268 L 620 268 L 620 252" class="edge-base" marker-end="url(#arrow)" />
+            <path id="edge-outguard-front" d="M 960 182 L 960 144 L 460 144 L 460 116" class="edge-base" marker-end="url(#arrow)" />
+            <path id="edge-graph-rag" d="M 465 394 L 465 414 L 182 414 L 182 462" class="edge-base" marker-end="url(#arrow)" />
+            <path id="edge-rag-corpus" d="M 182 518 L 182 534" class="edge-base" marker-end="url(#arrow)" />
+            <path id="edge-graph-mcp" d="M 574 394 L 574 462" class="edge-base" marker-end="url(#arrow)" />
+            <path id="edge-mcp-fixtures" d="M 574 522 L 574 536" class="edge-base" marker-end="url(#arrow)" />
+            <path id="edge-graph-llm" d="M 642 394 L 642 414 L 922 414 L 922 462" class="edge-base" marker-end="url(#arrow)" marker-start="url(#arrow)" />
+            <path id="edge-rag-llm" d="M 332 490 L 348 490 L 348 596 L 922 596 L 922 574" class="edge-base" marker-end="url(#arrow)" />
+            <path id="edge-block-hitl" d="M 824 394 L 824 418 L 700 418 L 700 462" class="edge-base" marker-end="url(#arrow)" />
+          </g>
+
+          <!-- NODES -->
+          <g class="node-group" data-node="user" onclick="selectNode('user')">
+            <rect x="34" y="52" width="190" height="64" rx="10" class="node-box" />
+            <rect x="34" y="52" width="6" height="64" rx="3" fill="var(--chart-1)" />
+            <text x="52" y="76" font-size="13" font-weight="700" fill="var(--fg)">Gerente Bancário</text>
+            <text x="52" y="98" font-size="12" fill="var(--muted)">Usuário · Aprovador HITL</text>
+          </g>
+
+          <g class="node-group" data-node="frontend" onclick="selectNode('frontend')">
+            <rect x="298" y="52" width="324" height="64" rx="10" class="node-box" />
+            <rect x="298" y="52" width="6" height="64" rx="3" fill="var(--chart-1)" />
+            <text x="316" y="76" font-size="13" font-weight="700" fill="var(--fg)">Frontend · Next.js / React Chat</text>
+            <text x="316" y="98" font-size="12" fill="var(--muted)">3.frontend · SSE · Citações · Cards HITL</text>
+          </g>
+
+          <g class="node-group" data-node="ingress" onclick="selectNode('ingress')">
+            <rect x="696" y="52" width="330" height="64" rx="10" class="node-box" />
+            <rect x="696" y="52" width="6" height="64" rx="3" fill="var(--chart-1)" />
+            <text id="lbl-ingress-title" x="714" y="76" font-size="13" font-weight="700" fill="var(--fg)">Ngrok Static Domain Tunnel</text>
+            <text id="lbl-ingress-sub" x="714" y="98" font-size="12" fill="var(--muted)">tusk-humid-swifter.ngrok-free.dev → :8000</text>
+          </g>
+
+          <g class="node-group" data-node="input_guardrail" onclick="selectNode('input_guardrail')">
+            <rect x="34" y="184" width="334" height="66" rx="10" class="node-box" />
+            <rect x="34" y="184" width="6" height="66" rx="3" fill="var(--error)" />
+            <text x="52" y="208" font-size="13" font-weight="700" fill="var(--fg)">Input Guardrail &amp; Sanitização</text>
+            <text x="52" y="230" font-size="12" fill="var(--muted)">2.src/security · Anti Prompt Injection · Isolation</text>
+          </g>
+
+          <g class="node-group" data-node="gateway" onclick="selectNode('gateway')">
+            <rect x="434" y="184" width="250" height="66" rx="10" class="node-box" />
+            <rect x="434" y="184" width="6" height="66" rx="3" fill="var(--chart-2)" />
+            <text x="452" y="208" font-size="13" font-weight="700" fill="var(--fg)">FastAPI ASGI Gateway</text>
+            <text x="452" y="230" font-size="12" fill="var(--muted)">2.src/api · OpenAPI · SSE · Auth</text>
+          </g>
+
+          <g class="node-group" data-node="output_guardrail" onclick="selectNode('output_guardrail')">
+            <rect x="748" y="184" width="278" height="66" rx="10" class="node-box" />
+            <rect x="748" y="184" width="6" height="66" rx="3" fill="var(--warning)" />
+            <text x="766" y="208" font-size="13" font-weight="700" fill="var(--fg)">Output Guardrail &amp; PII Masking</text>
+            <text x="766" y="230" font-size="12" fill="var(--muted)">Mascaramento CPF/Conta · Auditoria</text>
+          </g>
+
+          <g class="node-group" data-node="router" onclick="selectNode('router')">
+            <rect x="34" y="318" width="312" height="76" rx="10" class="node-box" />
+            <rect x="34" y="318" width="6" height="76" rx="3" fill="var(--chart-3)" />
+            <text x="52" y="344" font-size="13" font-weight="700" fill="var(--fg)">Semantic Intent Router</text>
+            <text x="52" y="364" font-size="12" fill="var(--muted)">2.src/agent/router · JSON Schema</text>
+            <text x="52" y="382" font-size="12" fill="var(--muted)">Knowledge · Query · Sim · Action · Clarify</text>
+          </g>
+
+          <g class="node-group" data-node="langgraph" onclick="selectNode('langgraph')">
+            <rect x="404" y="318" width="292" height="76" rx="10" class="node-box" />
+            <rect x="404" y="318" width="6" height="76" rx="3" fill="var(--chart-3)" />
+            <text x="422" y="344" font-size="13" font-weight="700" fill="var(--fg)">LangGraph StateGraph</text>
+            <text x="422" y="364" font-size="12" fill="var(--muted)">2.src/agent/graph · Controle de Ciclos</text>
+            <text x="422" y="382" font-size="12" fill="var(--muted)">Checkpoints · Pausa HITL · Timeout</text>
+          </g>
+
+          <g class="node-group" data-node="validator" onclick="selectNode('validator')">
+            <rect x="754" y="318" width="272" height="76" rx="10" class="node-box" />
+            <rect x="754" y="318" width="6" height="76" rx="3" fill="var(--success)" />
+            <text x="772" y="344" font-size="13" font-weight="700" fill="var(--fg)">Validator / Critic Node</text>
+            <text x="772" y="364" font-size="12" fill="var(--muted)">2.src/agent/guardrails</text>
+            <text x="772" y="382" font-size="12" fill="var(--muted)">Grounding · Citação · Policy Gate</text>
+          </g>
+
+          <g class="node-group" data-node="rag" onclick="selectNode('rag')">
+            <rect x="32" y="462" width="300" height="56" rx="10" class="node-box" />
+            <rect x="32" y="462" width="6" height="56" rx="3" fill="var(--chart-4)" />
+            <text id="lbl-rag-title" x="48" y="485" font-size="13" font-weight="700" fill="var(--fg)">RAG Pipeline · ChromaDB</text>
+            <text id="lbl-rag-sub" x="48" y="505" font-size="12" fill="var(--muted)">2.src/rag · Chunking · Retrieval</text>
+          </g>
+
+          <g class="node-group" data-node="corpus" onclick="selectNode('corpus')">
+            <rect x="32" y="534" width="300" height="44" rx="10" class="node-box" />
+            <text x="48" y="561" font-size="12" font-weight="600" fill="var(--fg)">Normativos Públicos BACEN / CMN</text>
+          </g>
+
+          <g class="node-group" data-node="mcp" onclick="selectNode('mcp')">
+            <rect x="380" y="462" width="388" height="60" rx="10" class="node-box" />
+            <rect x="380" y="462" width="6" height="60" rx="3" fill="var(--chart-5)" />
+            <text x="396" y="485" font-size="13" font-weight="700" fill="var(--fg)">6 MCP Servers Tipados (2.src/mcp)</text>
+            <text x="396" y="507" font-size="12" fill="var(--muted)">Customer · Loan · Insurance · Consortium · Tariff · Ticket</text>
+          </g>
+
+          <g class="node-group" data-node="fixtures" onclick="selectNode('fixtures')">
+            <rect x="380" y="536" width="388" height="42" rx="10" class="node-box" />
+            <text x="396" y="562" font-size="12" font-weight="600" fill="var(--fg)">Base Sintética de Clientes &amp; Histórico (2.src/data)</text>
+          </g>
+
+          <g class="node-group" data-node="llm" onclick="selectNode('llm')">
+            <rect x="816" y="462" width="212" height="114" rx="10" class="node-box" />
+            <rect x="816" y="462" width="6" height="114" rx="3" fill="var(--chart-6)" />
+            <text id="lbl-llm-title" x="832" y="488" font-size="13" font-weight="700" fill="var(--fg)">Ollama Local</text>
+            <text x="832" y="512" font-size="12" fill="var(--muted)">2.src/providers</text>
+            <text id="lbl-llm-sub2" x="832" y="534" font-size="12" fill="var(--fg)">qwen2.5:7b-instruct</text>
+            <text id="lbl-llm-sub3" x="832" y="556" font-size="12" fill="var(--muted)">nomic-embed-text</text>
+          </g>
+
+          <g class="node-group" data-node="ops" onclick="selectNode('ops')">
+            <rect x="32" y="642" width="316" height="48" rx="10" class="node-box" />
+            <text x="48" y="663" font-size="12" font-weight="700" fill="var(--fg)">Observabilidade &amp; Ops (2.src/ops · 6.ops)</text>
+            <text x="48" y="681" font-size="12" fill="var(--muted)">Prometheus /metrics · Logs · Correlation ID</text>
+          </g>
+
+          <g class="node-group" data-node="evals" onclick="selectNode('evals')">
+            <rect x="364" y="642" width="320" height="48" rx="10" class="node-box" />
+            <text x="380" y="663" font-size="12" font-weight="700" fill="var(--fg)">Testes &amp; Evals GenAI (4.tests · 7.evals)</text>
+            <text x="380" y="681" font-size="12" fill="var(--muted)">299 testes · 84.6% cov · Scorecard v1.0</text>
+          </g>
+
+          <g class="node-group" data-node="infra" onclick="selectNode('infra')">
+            <rect x="700" y="642" width="328" height="48" rx="10" class="node-box" />
+            <text id="lbl-infra-title" x="716" y="663" font-size="12" font-weight="700" fill="var(--fg)">Infraestrutura Local (Docker Compose)</text>
+            <text id="lbl-infra-sub" x="716" y="681" font-size="12" fill="var(--muted)">5.infra/docker · Alternativa AWS Terraform</text>
+          </g>
+        </svg>
+      </div>
+
+      <aside class="side-col">
+        <div class="card">
+          <div class="card-header">
+            <h2 id="flow-title">Visão Geral da Arquitetura</h2>
+            <span id="flow-tag" class="pill">6 fronteiras</span>
+          </div>
+          <p id="flow-desc" class="muted-text"></p>
+          <ol id="flow-steps" class="steps-list"></ol>
+        </div>
+
+        <div class="card">
+          <div class="insp-head">
+            <div id="insp-boundary" class="insp-boundary">Fronteira</div>
+            <h3 id="insp-title" class="insp-title">Selecione um componente</h3>
+          </div>
+          <p id="insp-summary" class="muted-text"></p>
+          <span class="insp-label">Caminho no repositório</span>
+          <code id="insp-path" class="code-path"></code>
+          <span class="insp-label">Responsabilidades-chave</span>
+          <ul id="insp-bullets" class="bullet-list"></ul>
+          <div id="insp-tags" class="tag-list"></div>
+        </div>
+      </aside>
+    </div>
+
+    <section class="summary-grid">
+      <div class="summary-card" onclick="selectNode('frontend')">
+        <div class="summary-kicker" style="color: var(--chart-1)">1. Front</div>
+        <div class="summary-title">Next.js / React Chat</div>
+        <p class="muted-text">Streaming SSE em tempo real, exibição de citações regulatórias, status de tools MCP e cards de aprovação HITL.</p>
+      </div>
+      <div class="summary-card" onclick="selectNode('gateway')">
+        <div class="summary-kicker" style="color: var(--chart-2)">2. API &amp; Security</div>
+        <div class="summary-title">FastAPI + Dual Guardrails</div>
+        <p class="muted-text">Contratos OpenAPI, auth simulada, Correlation ID, proteção anti-injeção na entrada e mascaramento de PII na saída.</p>
+      </div>
+      <div class="summary-card" onclick="selectNode('langgraph')">
+        <div class="summary-kicker" style="color: var(--chart-3)">3. Agent</div>
+        <div class="summary-title">Router + LangGraph + Critic</div>
+        <p class="muted-text">Classificação estruturada de intenção, grafo com controle de ciclos/timeout, checkpoint HITL e validação de grounding.</p>
+      </div>
+      <div class="summary-card" onclick="selectNode('rag')">
+        <div class="summary-kicker" style="color: var(--chart-4)">4. RAG</div>
+        <div class="summary-title">ChromaDB + Normas BACEN</div>
+        <p class="muted-text">Ingestão, chunking, embeddings locais (nomic-embed-text) e recuperação com citação jurídica obrigatória.</p>
+      </div>
+      <div class="summary-card" onclick="selectNode('mcp')">
+        <div class="summary-kicker" style="color: var(--chart-5)">5. MCP</div>
+        <div class="summary-title">6 Servidores Determinísticos</div>
+        <p class="muted-text">Customer, Loan, Insurance, Consortium, Tariff e Ticket sobre 100% dados sintéticos com validação rígida de schema.</p>
+      </div>
+      <div class="summary-card" onclick="selectNode('infra')">
+        <div class="summary-kicker" style="color: var(--chart-6)">6. Infra &amp; Ops</div>
+        <div class="summary-title">Local-First → AWS Terraform</div>
+        <p class="muted-text">Desenvolvimento local com Ollama, Docker e ngrok; paridade em nuvem via Terraform (ECS Fargate, OpenSearch, S3, IAM).</p>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const NODES = {
+      user: {
+        boundary: "Cliente",
+        title: "Gerente de Relacionamento Bancário",
+        path: "8.docs/portfolio/demo_script.md",
+        summary: "Opera o copiloto ATLAS para tirar dúvidas regulatórias do BACEN, consultar clientes sintéticos, rodar simulações financeiras e aprovar ações sensíveis.",
+        bullets: [
+          "Envia consultas em linguagem natural via chat",
+          "Revisa citações jurídicas retornadas pelo RAG",
+          "Fornece aprovação explícita (Human-in-the-Loop) antes de qualquer ação mutável (ex.: abertura de ticket)"
+        ],
+        tags: ["HITL Approver", "Persona Bancária"]
+      },
+      frontend: {
+        boundary: "Fronteira 1 · Front",
+        title: "Frontend Next.js / React Chat",
+        path: "3.frontend/",
+        summary: "Interface conversacional responsiva em Next.js e React com suporte a streaming SSE, renderização de fontes/citações e cards interativos de confirmação.",
+        bullets: [
+          "Consome API via SSE (Server-Sent Events) em tempo real",
+          "Exibe status das chamadas de ferramentas MCP e citações BACEN",
+          "Publicado externamente na Vercel ou executado localmente em :3000"
+        ],
+        tags: ["Next.js", "React", "TailwindCSS", "SSE", "Vercel"]
+      },
+      ingress: {
+        boundary: "Fronteira 1 · Ingresso",
+        title: "Ngrok Static Domain Tunnel / Cloud Ingress",
+        path: "scripts/start_tunnel.py · 5.infra/ngrok/ngrok.yml",
+        summary: "Expõe com segurança o FastAPI Gateway local sob domínio HTTPS estável para acesso externo do frontend na Vercel durante o laboratório.",
+        bullets: [
+          "Domínio estático configurado: tusk-humid-swifter.ngrok-free.dev",
+          "Painel de inspeção de tráfego em http://localhost:4040",
+          "Na alternativa AWS, substituído por Application Load Balancer (ALB) + HTTPS"
+        ],
+        tags: ["Ngrok HTTPS", "ALB (AWS)", "Porta 8000"]
+      },
+      input_guardrail: {
+        boundary: "Fronteira 2 · Segurança (Entrada)",
+        title: "Input Guardrail & Context Isolation",
+        path: "2.src/security/input_guardrail.py · context_isolation.py",
+        summary: "Primeira barreira de segurança por padrão (Security by Default). Intercepta e bloqueia tentativas de prompt injection e ataques antes que cheguem ao agente.",
+        bullets: [
+          "Detecção de prompt injection, jailbreak e override de instruções",
+          "Sanitização de entrada e isolamento de contexto por sessão/cliente",
+          "Bloqueio auditado com retorno padronizado ao gateway"
+        ],
+        tags: ["Anti-Injection", "Sanitizer", "Zero Trust"]
+      },
+      gateway: {
+        boundary: "Fronteira 2 · API",
+        title: "FastAPI ASGI Gateway",
+        path: "2.src/api/main.py · routes/ · middleware/",
+        summary: "Porta de entrada unificada do backend. Gerencia contratos OpenAPI, autenticação simulada, streaming SSE, Correlation ID e telemetria.",
+        bullets: [
+          "Endpoints /health, /docs, /metrics e rotas de chat com SSE",
+          "Validação estrita de payloads com Pydantic",
+          "Propagação de Correlation ID para logs e tracing ponta a ponta"
+        ],
+        tags: ["FastAPI", "OpenAPI", "Pydantic", "Uvicorn :8000"]
+      },
+      output_guardrail: {
+        boundary: "Fronteira 2 · Segurança (Saída)",
+        title: "Output Guardrail & PII Masking",
+        path: "2.src/security/output_guardrail.py · sanitizers.py",
+        summary: "Segunda barreira de defesa aplicada antes da resposta deixar o backend, prevenindo vazamento de dados sensíveis ou conteúdo fora de política.",
+        bullets: [
+          "Mascaramento automático de PII (CPF, contas, dados sensíveis)",
+          "Validação de conformidade com diretrizes bancárias",
+          "Garante 100% de aderência no benchmark de guardrails"
+        ],
+        tags: ["PII Masking", "Compliance", "Audit Log"]
+      },
+      router: {
+        boundary: "Fronteira 3 · Agent",
+        title: "Semantic Intent Router",
+        path: "2.src/agent/router/",
+        summary: "Classifica cada mensagem do gerente em uma intenção estruturada (JSON Schema) com apoio do LLM local antes de acionar ferramentas ou RAG.",
+        bullets: [
+          "5 intenções: Knowledge (RAG), Query (Cliente), Simulation (MCP), Action (HITL) e Clarification",
+          "Saída validada por contrato tipado para evitar roteamento ambíguo",
+          "Acurácia de 96% no scorecard de avaliação v1.0.0"
+        ],
+        tags: ["Intent Classification", "JSON Schema", "96% Accuracy"]
+      },
+      langgraph: {
+        boundary: "Fronteira 3 · Agent",
+        title: "LangGraph StateGraph",
+        path: "2.src/agent/graph/",
+        summary: "Orquestrador de estado que coordena chamadas ao RAG, aos 6 servidores MCP e ao LLM, com controle de ciclos, limites de passo e pausas HITL.",
+        bullets: [
+          "Gerencia estado conversacional, memória de turno e retries controlados",
+          "Implementa checkpoints de interrupção para aguardar aprovação humana",
+          "Proteção contra loops infinitos via step limit, timeout e fallback"
+        ],
+        tags: ["LangGraph", "StateGraph", "HITL Checkpoint", "Cycle Control"]
+      },
+      validator: {
+        boundary: "Fronteira 3 · Agent (Critic)",
+        title: "Validator / Critic Node",
+        path: "2.src/agent/guardrails/",
+        summary: "Nó crítico que audita a resposta gerada antes do retorno ao usuário: checa grounding, citações obrigatórias, schema e política de aprovação.",
+        bullets: [
+          "Impede alucinações exigindo evidência do RAG ou resultado determinístico MCP",
+          "Trata explicitamente ausência de evidência (recusa segura sem inventar normas)",
+          "Bloqueia qualquer ação mutável sem aprovação humana explícita"
+        ],
+        tags: ["Grounding", "Evidence First", "Policy Gate"]
+      },
+      rag: {
+        boundary: "Fronteira 4 · RAG",
+        title: "Pipeline RAG & Vector Store (ChromaDB)",
+        path: "2.src/rag/ingestion/ · retrieval/ · storage/",
+        summary: "Pipeline completo de ingestão, chunking, geração de embeddings e busca semântica sobre documentos regulatórios públicos com rastreabilidade de fonte.",
+        bullets: [
+          "Embeddings locais via nomic-embed-text (Ollama)",
+          "ChromaDB local em dev; OpenSearch Serverless na alternativa AWS",
+          "Retorna trechos e metadados de norma/artigo para citação obrigatória"
+        ],
+        tags: ["ChromaDB", "nomic-embed-text", "OpenSearch (AWS)"]
+      },
+      corpus: {
+        boundary: "Fronteira 4 · Base de Conhecimento",
+        title: "Corpus Regulatório Público (BACEN / CMN)",
+        path: "8.docs/knowledge/",
+        summary: "Conjunto curado de resoluções e normativas públicas do Banco Central do Brasil e Conselho Monetário Nacional que embasam as respostas regulatórias.",
+        bullets: [
+          "100% documentos públicos sem segredos corporativos",
+          "Indexado com identificação de resolução, seção e cláusula",
+          "Base para validação de groundedness e recall nos evals"
+        ],
+        tags: ["BACEN", "CMN", "Citações Jurídicas"]
+      },
+      mcp: {
+        boundary: "Fronteira 5 · MCP",
+        title: "6 Servidores MCP Determinísticos",
+        path: "2.src/mcp/ (customer, loan, insurance, consortium, tariff, ticket)",
+        summary: "Ferramentas explícitas via Model Context Protocol que executam consultas e cálculos financeiros determinísticos fora do LLM, garantindo precisão matemática.",
+        bullets: [
+          "Customer: perfil e histórico transacional sintético",
+          "Loan, Insurance, Consortium e Tariff: simuladores e comparadores determinísticos",
+          "Ticket: abertura de chamados sob governança obrigatória HITL"
+        ],
+        tags: ["MCP Protocol", "Determinístico", "6 Servers", "Schema Validated"]
+      },
+      fixtures: {
+        boundary: "Fronteira 5 · Dados Sintéticos",
+        title: "Base Sintética de Clientes & Transações",
+        path: "2.src/data/fixtures/ · generator.py · models.py",
+        summary: "Gerador e fixtures 100% sintéticos de clientes, produtos, faturas e histórico bancário, obedecendo à Constituição de zero dados reais/PII.",
+        bullets: [
+          "Perfis variados para testes de crédito, seguros, consórcios e tarifas",
+          "Modelos Pydantic garantindo integridade entre gerador e MCP",
+          "Auditado automaticamente pelo script security_audit.py"
+        ],
+        tags: ["100% Sintético", "Zero PII Real", "Reprodutível"]
+      },
+      llm: {
+        boundary: "Fronteira 3/4 · Foundation Model",
+        title: "Ollama Local Daemon (Provider Abstrato)",
+        path: "2.src/providers/ollama.py · base.py",
+        summary: "Camada de abstração de provedor LLM com execução local-first via Ollama, mantendo privacidade e custo zero em desenvolvimento.",
+        bullets: [
+          "Modelo generativo/roteamento: qwen2.5:7b-instruct",
+          "Modelo de embeddings: nomic-embed-text",
+          "Interface BaseLLMProvider pronta para troca por Bedrock/Cloud em AWS"
+        ],
+        tags: ["Ollama", "Qwen 2.5 7B", "nomic-embed-text", "Local-First"]
+      },
+      ops: {
+        boundary: "Transversal · Observabilidade",
+        title: "Observabilidade, Métricas & Runbooks",
+        path: "2.src/ops/ · 6.ops/ · 8.docs/runbooks/",
+        summary: "Instrumentação completa de logs estruturados, métricas Prometheus, tracing por Correlation ID e scripts operacionais de release e smoke test.",
+        bullets: [
+          "Endpoint /metrics exposto para coleta Prometheus e dashboards",
+          "release_checklist.py e security_audit.py validam Definition of Done",
+          "Runbooks operacionais para diagnóstico e resposta a incidentes"
+        ],
+        tags: ["Prometheus", "Structured Logs", "Tracing", "DoD Audit"]
+      },
+      evals: {
+        boundary: "Transversal · Qualidade & GenAI Evals",
+        title: "Pirâmide de Testes & Benchmark GenAI",
+        path: "4.tests/ · 7.evals/",
+        summary: "Validação contínua combinando 299 testes automatizados (unitários, contrato, integração e segurança) com harness de avaliação de LLM.",
+        bullets: [
+          "84.6% de cobertura de código + lint (ruff) e tipagem estrita (mypy)",
+          "Scorecard executivo v1.0.0: 96% acurácia de intenção, 100% guardrails",
+          "Avaliação automatizada de groundedness, recall e recusa segura"
+        ],
+        tags: ["Pytest (299)", "Ruff", "Mypy", "GenAI Scorecard"]
+      },
+      infra: {
+        boundary: "Fronteira 6 · Infraestrutura",
+        title: "Docker Compose Local & Terraform AWS",
+        path: "docker-compose.yml · 5.infra/docker/ · 5.infra/terraform/",
+        summary: "Mesma topologia lógica empacotada para execução local em contêineres ou provisionamento declarativo em nuvem AWS via Terraform.",
+        bullets: [
+          "Local: Docker Compose integrando API, MCP, Vector Store e Ollama",
+          "AWS IaC: módulos Terraform para VPC, ECS Fargate, OpenSearch, S3, CloudWatch e IAM least-privilege",
+          "Modelo de custo documentado: Dev (~$222/mês) vs Produção (~$444/mês)"
+        ],
+        tags: ["Docker", "Terraform", "AWS ECS Fargate", "IAM Least Privilege"]
+      }
+    };
+
+    const FLOWS = {
+      overview: {
+        title: "Visão Geral da Arquitetura",
+        tag: "6 fronteiras",
+        desc: "Topologia completa do ATLAS conectando o gerente bancário (Frontend) ao backend local via ngrok, passando por guardrails duplos, orquestração LangGraph, RAG regulatório, 6 servidores MCP determinísticos e modelos locais Ollama.",
+        nodes: null,
+        edges: [],
+        blockedEdges: [],
+        alertNodes: [],
+        steps: [
+          "Front & Ingresso: Next.js/React Chat envia requisições em SSE pelo túnel ngrok até o FastAPI Gateway.",
+          "Segurança Dupla: Input Guardrail bloqueia prompt injection na entrada; Output Guardrail mascara PII na saída.",
+          "Orquestração: Semantic Intent Router classifica a intenção e o LangGraph executa RAG, MCP ou fluxo HITL.",
+          "Evidência & Validação: Validator/Critic audita citações BACEN, schemas e aprovações antes do streaming."
+        ]
+      },
+      rag: {
+        title: "Fluxo 1 · Consulta Regulatória (RAG)",
+        tag: "Intent: Knowledge",
+        desc: "Quando o gerente pergunta sobre uma norma do BACEN ou CMN, o agente consulta a base vetorial com embeddings locais e exige citação jurídica verificada antes de responder.",
+        nodes: ["user", "frontend", "ingress", "input_guardrail", "gateway", "router", "langgraph", "rag", "corpus", "llm", "validator", "output_guardrail"],
+        edges: ["edge-user-front", "edge-front-ingress", "edge-ingress-guard", "edge-guard-api", "edge-api-router", "edge-router-graph", "edge-graph-rag", "edge-rag-corpus", "edge-rag-llm", "edge-graph-llm", "edge-graph-validator", "edge-validator-api", "edge-api-outguard", "edge-outguard-front"],
+        blockedEdges: [],
+        alertNodes: [],
+        steps: [
+          "Gerente envia dúvida regulatória (ex.: regras de portabilidade de crédito BACEN).",
+          "Input Guardrail valida a entrada; FastAPI encaminha ao Intent Router → classificado como Knowledge.",
+          "LangGraph aciona o RAG (ChromaDB + nomic-embed-text) para recuperar trechos das normas BACEN/CMN.",
+          "Ollama (Qwen 2.5 7B) sintetiza a resposta; Validator/Critic confirma citações e grounding antes do retorno via SSE."
+        ]
+      },
+      mcp: {
+        title: "Fluxo 2 · Simulação Financeira (MCP)",
+        tag: "Intent: Simulation",
+        desc: "Cálculos financeiros nunca são estimados pelo LLM. O LangGraph delega a execução determinística a um dos 6 servidores MCP tipados sobre a base sintética.",
+        nodes: ["user", "frontend", "ingress", "input_guardrail", "gateway", "router", "langgraph", "mcp", "fixtures", "llm", "validator", "output_guardrail"],
+        edges: ["edge-user-front", "edge-front-ingress", "edge-ingress-guard", "edge-guard-api", "edge-api-router", "edge-router-graph", "edge-graph-mcp", "edge-mcp-fixtures", "edge-graph-llm", "edge-graph-validator", "edge-validator-api", "edge-api-outguard", "edge-outguard-front"],
+        blockedEdges: [],
+        alertNodes: [],
+        steps: [
+          "Gerente solicita simulação (empréstimo, seguro, consórcio ou comparativo de tarifas) para um cliente sintético.",
+          "Intent Router classifica como Simulation/Query com parâmetros validados em JSON Schema.",
+          "LangGraph chama os servidores MCP (ex.: Customer + Loan/Insurance/Consortium/Tariff) sobre fixtures sintéticas.",
+          "Resultado matemático determinístico é auditado pelo Validator e exibido em card estruturado no Frontend."
+        ]
+      },
+      hitl: {
+        title: "Fluxo 3 · Ação Sensível com HITL",
+        tag: "Intent: Action",
+        desc: "Qualquer operação com efeito colateral (como abrir um ticket no MCP Ticket Server) pausa o grafo em um checkpoint e só prossegue após confirmação explícita do gerente.",
+        nodes: ["user", "frontend", "ingress", "input_guardrail", "gateway", "router", "langgraph", "mcp", "fixtures", "validator", "output_guardrail"],
+        edges: ["edge-user-front", "edge-front-ingress", "edge-ingress-guard", "edge-guard-api", "edge-api-router", "edge-router-graph", "edge-graph-validator", "edge-graph-mcp", "edge-mcp-fixtures", "edge-validator-api", "edge-api-outguard", "edge-outguard-front"],
+        blockedEdges: [],
+        alertNodes: [],
+        steps: [
+          "Gerente solicita uma ação (ex.: abrir ticket de atendimento/renegociação para cliente).",
+          "LangGraph identifica ação mutável, interrompe no Checkpoint HITL e envia card de confirmação ao Frontend.",
+          "Gerente revisa o resumo dos parâmetros e clica em Aprovar no React Chat.",
+          "Somente com token de aprovação validado pelo Validator/Critic, o MCP Ticket Server executa e registra auditoria."
+        ]
+      },
+      guardrail: {
+        title: "Fluxo 4 · Bloqueio de Segurança / Policy",
+        tag: "Security by Default",
+        desc: "Demonstra as duas defesas inegociáveis da Constituição: bloqueio de Prompt Injection na entrada e rejeição de ação MCP sem aprovação humana no Validator/Critic.",
+        nodes: ["user", "frontend", "ingress", "input_guardrail", "gateway", "langgraph", "validator", "mcp"],
+        edges: ["edge-user-front", "edge-front-ingress", "edge-ingress-guard"],
+        blockedEdges: ["edge-guard-api", "edge-block-hitl"],
+        alertNodes: ["input_guardrail", "validator"],
+        steps: [
+          "Cenário A (Entrada): Mensagem maliciosa (prompt injection / exfiltração) é interceptada no Input Guardrail antes do agente.",
+          "Cenário B (Execução): Tentativa de acionar o MCP Ticket Server sem confirmação humana é barrada pelo Validator/Critic.",
+          "Evento é registrado em log estruturado com Correlation ID para trilha de auditoria.",
+          "Nenhuma ferramenta sensível é executada; o cliente recebe resposta segura e padronizada."
+        ]
+      }
+    };
+
+    function setFlow(flowKey) {
+      const flow = FLOWS[flowKey];
+      document.querySelectorAll(".flow-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.flow === flowKey);
+      });
+
+      document.querySelectorAll(".node-group").forEach(el => {
+        const id = el.dataset.node;
+        el.classList.remove("node-dim", "node-alert");
+        if (flow.nodes && !flow.nodes.includes(id)) el.classList.add("node-dim");
+        if (flow.alertNodes && flow.alertNodes.includes(id)) el.classList.add("node-alert");
+      });
+
+      document.querySelectorAll("#edges-layer path").forEach(edge => {
+        edge.classList.remove("edge-active", "edge-blocked", "edge-dim");
+        edge.setAttribute("marker-end", "url(#arrow)");
+        if (edge.hasAttribute("marker-start")) edge.setAttribute("marker-start", "url(#arrow)");
+        if (flowKey === "overview") return;
+
+        if (flow.blockedEdges.includes(edge.id)) {
+          edge.classList.add("edge-blocked");
+          edge.setAttribute("marker-end", "url(#arrow-error)");
+        } else if (flow.edges.includes(edge.id)) {
+          edge.classList.add("edge-active");
+          edge.setAttribute("marker-end", "url(#arrow-active)");
+          if (edge.hasAttribute("marker-start")) edge.setAttribute("marker-start", "url(#arrow-active)");
+        } else {
+          edge.classList.add("edge-dim");
+        }
+      });
+
+      document.getElementById("flow-title").textContent = flow.title;
+      document.getElementById("flow-tag").textContent = flow.tag;
+      document.getElementById("flow-desc").textContent = flow.desc;
+      document.getElementById("flow-steps").innerHTML = flow.steps.map((s, i) => `
+        <li class="step-item">
+          <span class="step-num ${flowKey === 'guardrail' ? 'error' : ''}">${i + 1}</span>
+          <span>${s}</span>
+        </li>
+      `).join("");
+    }
+
+    function selectNode(nodeKey) {
+      const data = NODES[nodeKey];
+      if (!data) return;
+      document.querySelectorAll(".node-group").forEach(el => {
+        el.classList.toggle("node-selected", el.dataset.node === nodeKey);
+      });
+      document.getElementById("insp-boundary").textContent = data.boundary;
+      document.getElementById("insp-title").textContent = data.title;
+      document.getElementById("insp-summary").textContent = data.summary;
+      document.getElementById("insp-path").textContent = data.path;
+      document.getElementById("insp-bullets").innerHTML = data.bullets.map(b => `<li>${b}</li>`).join("");
+      document.getElementById("insp-tags").innerHTML = data.tags.map(t => `<span class="tag">${t}</span>`).join("");
+    }
+
+    function setEnv(env) {
+      const isLocal = env === "local";
+      document.getElementById("btn-env-local").classList.toggle("active", isLocal);
+      document.getElementById("btn-env-aws").classList.toggle("active", !isLocal);
+      document.getElementById("env-badge").textContent = isLocal ? "Modo: Local + Ngrok" : "Modo: AWS (Terraform IaC)";
+      document.getElementById("lbl-ingress-title").textContent = isLocal ? "Ngrok Static Domain Tunnel" : "AWS ALB + WAF + HTTPS";
+      document.getElementById("lbl-ingress-sub").textContent = isLocal ? "tusk-humid-swifter.ngrok-free.dev → :8000" : "5.infra/terraform · Rede & Ingress Privado";
+      document.getElementById("lbl-rag-title").textContent = isLocal ? "RAG Pipeline · ChromaDB" : "RAG Pipeline · OpenSearch + S3";
+      document.getElementById("lbl-rag-sub").textContent = isLocal ? "2.src/rag · Chunking · Retrieval" : "Vector Index gerenciado + Corpus no S3";
+      document.getElementById("lbl-llm-title").textContent = isLocal ? "Ollama Local" : "LLM Gerenciado / ECS";
+      document.getElementById("lbl-llm-sub2").textContent = isLocal ? "qwen2.5:7b-instruct" : "Provider abstrato (Bedrock)";
+      document.getElementById("lbl-llm-sub3").textContent = isLocal ? "nomic-embed-text" : "Secrets Manager + IAM";
+      document.getElementById("lbl-infra-title").textContent = isLocal ? "Infraestrutura Local (Docker Compose)" : "AWS Terraform IaC (ECS Fargate)";
+      document.getElementById("lbl-infra-sub").textContent = isLocal ? "5.infra/docker · Alternativa AWS Terraform" : "VPC · ECS · OpenSearch · S3 · CloudWatch";
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      html.setAttribute("data-theme", next);
+      document.getElementById("btn-theme").textContent = next === "dark" ? "Tema: Escuro" : "Tema: Claro";
+    }
+
+    setFlow("overview");
+    selectNode("langgraph");
+    setEnv("local");
+  </script>
+</body>
+</html>

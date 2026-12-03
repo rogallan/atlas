@@ -11,7 +11,7 @@ import { MetricsDashboard } from '../components/ops/MetricsDashboard';
 import { useChat } from '../hooks/useChat';
 
 export default function Home() {
-  const [activeView, setActiveView] = useState<'chat' | 'evals' | 'metrics'>('chat');
+  const [activeView, setActiveView] = useState<'chat' | 'evals' | 'metrics' | 'architecture'>('chat');
   const [customerList, setCustomerList] = useState<CustomerSummary[]>([]);
   const [activeCustomer, setActiveCustomer] = useState<CustomerSummary | null>(null);
   const [menuItems, setMenuItems] = useState<MCPMenuItem[]>([]);
@@ -140,9 +140,17 @@ export default function Home() {
           <div style={{ flex: 1, minHeight: 0, overflow: 'hidden' }}>
             <EvalsDashboard />
           </div>
-        ) : (
+        ) : activeView === 'metrics' ? (
           <div style={{ flex: 1, minHeight: 0, overflow: 'hidden' }}>
             <MetricsDashboard />
+          </div>
+        ) : (
+          <div style={{ flex: 1, minHeight: 0, overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
+            <iframe
+              src="/architecture.html"
+              title="ATLAS — Desenho Geral da Solução"
+              style={{ width: '100%', height: '100%', border: 'none', flex: 1 }}
+            />
           </div>
         )}
       </div>
